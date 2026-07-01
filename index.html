@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Огни Баку Абакан — ресторан азербайджанской и русской кухни, банкеты и живая музыка</title>
+  <meta name="description" content="Огни Баку — ресторан в Абакане на Торговой улице, 1а. Азербайджанская и русская кухня, шашлык, плов, стейки, блюда на гриле, банкеты, VIP-зал, живая музыка, доставка и заказ столиков.">
+  <meta name="keywords" content="Огни Баку Абакан, ресторан Огни Баку, ресторан Абакан, азербайджанская кухня Абакан, шашлык Абакан, плов Абакан, банкеты Абакан, ресторан с живой музыкой Абакан, VIP-зал Абакан, Торговая 1а Абакан">
+  <meta property="og:title" content="Огни Баку Абакан — ресторан для ужинов, банкетов и живой музыки">
+  <meta property="og:description" content="Торговая улица, 1а. Русская и азербайджанская кухня, шашлык, плов, гриль, VIP-зал и банкеты до 300 мест.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f0b09;
+      --charcoal: #17110f;
+      --graphite: #221816;
+      --wine: #561d22;
+      --pomegranate: #8f2a25;
+      --ember: #c56432;
+      --gold: #bd9259;
+      --sand: #d5b681;
+      --cream: #fff4de;
+      --muted: #cbb99a;
+      --line: rgba(213, 182, 129, .24);
+      --glass: rgba(29, 19, 16, .74);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .42);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(143, 42, 37, .38), transparent 30rem),
+        radial-gradient(circle at 82% 18%, rgba(197, 100, 50, .2), transparent 28rem),
+        radial-gradient(circle at 70% 78%, rgba(189, 146, 89, .12), transparent 34rem),
+        linear-gradient(135deg, #100b09 0%, #1a1110 48%, #0b0807 100%);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      color: var(--sand);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: .92; margin: 0; }
+    h1 { font-size: clamp(4.4rem, 12vw, 10.4rem); max-width: 900px; }
+    h2 { font-size: clamp(2.7rem, 7vw, 6rem); max-width: 900px; }
+    h3 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
+    p { color: rgba(255, 244, 222, .78); line-height: 1.75; margin: 0; }
+    section { padding: 96px 0; position: relative; }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 40;
+      transition: background .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.is-scrolled {
+      background: rgba(14, 10, 8, .82);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: grid;
+      gap: 2px;
+      min-width: max-content;
+    }
+    .brand strong { font-family: var(--serif); font-size: 1.55rem; line-height: 1; color: var(--cream); }
+    .brand span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; }
+    .nav-links { display: flex; gap: 22px; color: rgba(255, 244, 222, .78); font-size: .92rem; }
+    .nav-actions, .hero-actions, .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 244, 222, .05);
+      color: var(--cream);
+      font-weight: 800;
+      font-size: .9rem;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(213, 182, 129, .58);
+      box-shadow: 0 0 30px rgba(197, 100, 50, .18);
+      outline: none;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #c37c40, #8d2924);
+      border-color: rgba(255, 244, 222, .18);
+    }
+    .menu-toggle { display: none; }
+
+    .hero {
+      min-height: 100svh;
+      padding: 132px 0 42px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15, 11, 9, .95) 0%, rgba(15, 11, 9, .62) 42%, rgba(15, 11, 9, .9) 100%),
+        radial-gradient(circle at 72% 42%, rgba(197, 100, 50, .32), transparent 27rem);
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .hero-copy { animation: rise .9s ease both; }
+    .hero-copy p.lead {
+      margin: 26px 0 0;
+      font-size: clamp(1.08rem, 2vw, 1.45rem);
+      max-width: 680px;
+      color: rgba(255, 244, 222, .88);
+    }
+    .hero-meta {
+      margin-top: 18px;
+      color: var(--sand);
+      font-weight: 800;
+    }
+    .hero-actions { margin-top: 32px; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .badge {
+      border: 1px solid rgba(213, 182, 129, .22);
+      color: rgba(255, 244, 222, .82);
+      background: rgba(255, 244, 222, .045);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .photo-collage {
+      position: relative;
+      min-height: 620px;
+      animation: rise .9s .18s ease both;
+    }
+    .photo-card {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(213, 182, 129, .28);
+      background:
+        linear-gradient(135deg, rgba(255, 244, 222, .14), transparent 40%),
+        radial-gradient(circle at 35% 28%, rgba(213, 182, 129, .34), transparent 16rem),
+        linear-gradient(150deg, #321614, #160d0b 52%, #3e1715);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 95%, rgba(244, 121, 48, .38), transparent 18rem),
+        repeating-linear-gradient(135deg, rgba(255,244,222,.05) 0 1px, transparent 1px 18px);
+      opacity: .86;
+      transition: transform .6s ease;
+    }
+    .photo-card:hover::before { transform: scale(1.06); }
+    .photo-card.main { width: 78%; height: 430px; right: 0; top: 38px; }
+    .photo-card.small-a { width: 48%; height: 250px; left: 0; bottom: 40px; }
+    .photo-card.small-b { width: 38%; height: 210px; right: 6%; bottom: 0; }
+    .photo-label {
+      position: absolute;
+      inset: auto 18px 18px;
+      z-index: 2;
+      display: grid;
+      gap: 6px;
+      color: var(--cream);
+    }
+    .photo-label strong { font-family: var(--serif); font-size: 2rem; line-height: .95; }
+    .photo-label span { color: rgba(255, 244, 222, .66); font-size: .85rem; line-height: 1.45; }
+    .source-note {
+      margin-top: 24px;
+      border-left: 1px solid var(--gold);
+      padding-left: 16px;
+      color: rgba(255, 244, 222, .62);
+      font-size: .88rem;
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .ticker {
+      padding: 18px 0;
+      border-block: 1px solid var(--line);
+      background: rgba(12, 8, 7, .72);
+      overflow: hidden;
+    }
+    .ticker-track {
+      width: max-content;
+      display: flex;
+      gap: 28px;
+      color: rgba(255, 244, 222, .82);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      animation: marquee 34s linear infinite;
+    }
+    .ticker span { white-space: nowrap; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 34px;
+      margin-bottom: 42px;
+    }
+    .section-head p { max-width: 520px; }
+
+    .menu-showcase {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .dish-card, .review-card, .event-card, .contact-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(255, 244, 222, .07), rgba(255, 244, 222, .025));
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .24);
+    }
+    .dish-card {
+      min-height: 390px;
+      overflow: hidden;
+      transition: transform .28s ease, border-color .28s ease;
+    }
+    .dish-card:hover { transform: translateY(-6px); border-color: rgba(213, 182, 129, .5); }
+    .dish-visual {
+      height: 190px;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(197, 100, 50, .36), transparent 9rem),
+        linear-gradient(145deg, #4b1a18, #19100e 58%, #281311);
+      border-bottom: 1px solid var(--line);
+    }
+    .dish-visual::after {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 182, 129, .24);
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, .34);
+    }
+    .dish-body { padding: 22px; display: grid; gap: 14px; }
+    .dish-top { display: flex; align-items: start; justify-content: space-between; gap: 14px; }
+    .dish-price { color: var(--sand); font-weight: 800; white-space: nowrap; font-size: .9rem; }
+    .tag { color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 800; }
+    .dish-body p { font-size: .92rem; }
+
+    .banquets {
+      background:
+        linear-gradient(135deg, rgba(86, 29, 34, .84), rgba(16, 10, 8, .92)),
+        radial-gradient(circle at 78% 32%, rgba(197, 100, 50, .3), transparent 26rem);
+      border-block: 1px solid var(--line);
+    }
+    .banquet-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .banquet-visual {
+      min-height: 520px;
+      border-radius: 8px;
+      border: 1px solid rgba(213, 182, 129, .28);
+      background:
+        linear-gradient(180deg, rgba(15,11,9,.12), rgba(15,11,9,.72)),
+        repeating-linear-gradient(90deg, rgba(255,244,222,.06) 0 1px, transparent 1px 48px),
+        radial-gradient(circle at 40% 30%, rgba(213, 182, 129, .34), transparent 20rem),
+        linear-gradient(145deg, #3b1717, #160d0b);
+      position: relative;
+      overflow: hidden;
+    }
+    .banquet-visual .photo-label strong { font-size: 2.45rem; }
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .event-card { padding: 22px; min-height: 130px; }
+    .event-card span { color: var(--sand); font-weight: 900; font-size: .82rem; }
+    .event-card h3 { margin-top: 12px; font-size: 2rem; }
+
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+    .atmo-card {
+      min-height: 380px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      align-items: end;
+      background:
+        linear-gradient(180deg, transparent, rgba(0,0,0,.58)),
+        radial-gradient(circle at 70% 35%, rgba(197, 100, 50, .26), transparent 17rem),
+        linear-gradient(135deg, #211412, #3a1718);
+      overflow: hidden;
+    }
+    .atmosphere-grid .atmo-card:nth-child(2) {
+      background:
+        linear-gradient(180deg, transparent, rgba(0,0,0,.58)),
+        radial-gradient(circle at 35% 60%, rgba(189, 146, 89, .28), transparent 16rem),
+        linear-gradient(135deg, #251715, #11100e);
+    }
+    .vip {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 244, 222, .035);
+    }
+    .vip-slot {
+      min-height: 310px;
+      border-radius: 8px;
+      border: 1px dashed rgba(213, 182, 129, .46);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 26px;
+      color: rgba(255, 244, 222, .7);
+      background: radial-gradient(circle at center, rgba(213, 182, 129, .13), transparent 16rem);
+    }
+
+    .gallery-grid {
+      columns: 3 260px;
+      column-gap: 18px;
+    }
+    .gallery-item {
+      min-height: 230px;
+      margin: 0 0 18px;
+      break-inside: avoid;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(197, 100, 50, .22), transparent 13rem),
+        linear-gradient(135deg, #2e1715, #120c0a);
+    }
+    .gallery-item.tall { min-height: 330px; }
+    .gallery-item.warm { background: radial-gradient(circle at 30% 35%, rgba(213, 182, 129, .25), transparent 14rem), linear-gradient(135deg, #1a1110, #4a1a1a); }
+    .gallery-item span {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      z-index: 2;
+    }
+    .gallery-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.62));
+      transition: background .3s ease;
+    }
+    .gallery-item:hover::before { background: linear-gradient(180deg, rgba(189,146,89,.08), rgba(0,0,0,.76)); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .review-card { padding: 24px; display: grid; gap: 16px; }
+    .stars { color: var(--sand); letter-spacing: .12em; font-size: .88rem; }
+    .review-card blockquote { margin: 0; color: rgba(255, 244, 222, .82); line-height: 1.65; }
+    .review-card cite { color: var(--muted); font-style: normal; font-size: .9rem; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .contact-panel { padding: 30px; }
+    .contact-list { display: grid; gap: 18px; margin: 28px 0; }
+    .contact-list div {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(213, 182, 129, .16);
+    }
+    .contact-list span { color: var(--sand); font-weight: 900; font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; }
+    .map-panel {
+      min-height: 470px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(197, 100, 50, .22), transparent 17rem),
+        linear-gradient(135deg, #251311, #100b09);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 34px;
+    }
+    .map-panel h3 { margin-bottom: 14px; }
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+      color: rgba(255, 244, 222, .66);
+      background: rgba(9, 6, 5, .66);
+    }
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      place-items: center;
+      background: rgba(7, 4, 3, .88);
+      padding: 24px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-card {
+      width: min(780px, 100%);
+      min-height: 440px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(197, 100, 50, .24), transparent 18rem),
+        linear-gradient(135deg, #2a1513, #100b09);
+      display: grid;
+      place-items: center;
+      padding: 34px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        position: fixed;
+        top: 78px;
+        left: 20px;
+        right: 20px;
+        display: none;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(15, 11, 9, .94);
+        backdrop-filter: blur(18px);
+        flex-direction: column;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .nav-actions .route-btn { display: none; }
+      .hero-grid, .banquet-grid, .atmosphere-grid, .vip, .contact-grid { grid-template-columns: 1fr; }
+      .photo-collage { min-height: 520px; }
+      .menu-showcase, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 76px 0; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .nav { height: 70px; }
+      .nav-links { top: 70px; left: 14px; right: 14px; }
+      .nav-actions .primary { min-height: 40px; padding: 0 13px; font-size: .82rem; }
+      .hero { padding-top: 104px; }
+      h1 { font-size: clamp(4rem, 20vw, 5.8rem); }
+      .hero-actions .btn, .contact-actions .btn { width: 100%; }
+      .photo-collage { min-height: 430px; }
+      .photo-card.main { width: 100%; height: 290px; top: 0; }
+      .photo-card.small-a { width: 58%; height: 170px; bottom: 24px; }
+      .photo-card.small-b { width: 48%; height: 150px; right: 0; bottom: 0; }
+      .menu-showcase, .event-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .section-head { display: grid; }
+      .contact-list div { grid-template-columns: 1fr; gap: 6px; }
+      .vip { padding: 20px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Огни Баку",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Торговая улица, 1а",
+      "addressLocality": "Абакан",
+      "postalCode": "655010",
+      "addressCountry": "RU"
+    },
+    "servesCuisine": ["Азербайджанская кухня", "Русская кухня"],
+    "priceRange": "Средний чек 800 ₽",
+    "openingHours": "Mo-Su 12:00-24:00",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "3.5",
+      "ratingCount": "88",
+      "reviewCount": "54"
+    },
+    "url": "https://2gis.ru/abakan/firm/70000001029769037"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Огни Баку">
+        <strong>Огни Баку</strong>
+        <span>Абакан</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#banquets">Банкеты</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Меню</button>
+        <a class="btn primary" href="#contacts">Забронировать</a>
+        <a class="btn route-btn" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Маршрут</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Ресторан / кафе · 2 этажа</div>
+          <h1>Огни Баку</h1>
+          <p class="lead">Ресторан русской и азербайджанской кухни в Абакане. Шашлык, стейки, блюда на гриле, плов, банкеты, VIP-зал, живая музыка, заказ столиков и доставка.</p>
+          <p class="hero-meta">Абакан · Торговая улица, 1а · ежедневно 12:00-24:00</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#menu">Смотреть меню</a>
+            <a class="btn" href="#contacts">Забронировать стол</a>
+            <a class="btn" href="#banquets">Обсудить банкет</a>
+            <a class="btn" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Построить маршрут</a>
+          </div>
+          <div class="badges" aria-label="Особенности ресторана">
+            <span class="badge">Азербайджанская кухня</span>
+            <span class="badge">Русская кухня</span>
+            <span class="badge">Банкеты</span>
+            <span class="badge">VIP-зал</span>
+            <span class="badge">Живая музыка</span>
+            <span class="badge">Доставка</span>
+            <span class="badge">До 300 мест</span>
+          </div>
+          <p class="source-note">Фото-позиции подготовлены под реальные кадры из раздела «Фото 62» в 2ГИС. Неподтверждённые и стоковые изображения не используются.</p>
+        </div>
+        <div class="photo-collage" aria-label="Фото-коллаж ресторана">
+          <div class="photo-card main" data-parallax="0.08">
+            <div class="photo-label"><strong>зал и банкет</strong><span>заменить на качественное фото интерьера из 2ГИС</span></div>
+          </div>
+          <div class="photo-card small-a" data-parallax="-0.05">
+            <div class="photo-label"><strong>гриль</strong><span>фото блюд / мангала</span></div>
+          </div>
+          <div class="photo-card small-b" data-parallax="0.04">
+            <div class="photo-label"><strong>плов</strong><span>фото меню из 2ГИС</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>шашлык · плов · стейки · на гриле · банкеты · VIP-зал · живая музыка · доставка · Абакан · Огни Баку ·</span>
+        <span>шашлык · плов · стейки · на гриле · банкеты · VIP-зал · живая музыка · доставка · Абакан · Огни Баку ·</span>
+      </div>
+    </div>
+
+    <section id="menu" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Меню 2ГИС</div>
+            <h2>Огонь, мясо, плов и вечерний стол</h2>
+          </div>
+          <p>В открытом тексте 2ГИС подтверждены категории меню: шашлык, стейки, на гриле, плов, напитки, кофе с собой и чай с собой. Цены и конкретные позиции меню в доступной версии не раскрылись, поэтому не добавлены выдуманные блюда.</p>
+        </div>
+        <div class="menu-showcase">
+          <article class="dish-card">
+            <div class="dish-visual" role="img" aria-label="Слот под фото шашлыка из 2ГИС"></div>
+            <div class="dish-body">
+              <span class="tag">гриль</span>
+              <div class="dish-top"><h3>Шашлык</h3><span class="dish-price">цену уточняйте</span></div>
+              <p>Категория подтверждена в меню 2ГИС. Подходит для главной ресторанной витрины с фото блюд из карточки.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-visual" role="img" aria-label="Слот под фото стейка из 2ГИС"></div>
+            <div class="dish-body">
+              <span class="tag">мясо</span>
+              <div class="dish-top"><h3>Стейки</h3><span class="dish-price">цену уточняйте</span></div>
+              <p>Категория подтверждена в 2ГИС. Фото и цены можно заменить после выгрузки меню из карточки.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-visual" role="img" aria-label="Слот под фото блюда на гриле из 2ГИС"></div>
+            <div class="dish-body">
+              <span class="tag">на огне</span>
+              <div class="dish-top"><h3>На гриле</h3><span class="dish-price">цену уточняйте</span></div>
+              <p>Подтверждённое направление меню: блюда на гриле без неподтверждённых названий и цен.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-visual" role="img" aria-label="Слот под фото плова из 2ГИС"></div>
+            <div class="dish-body">
+              <span class="tag">восточная кухня</span>
+              <div class="dish-top"><h3>Плов</h3><span class="dish-price">цену уточняйте</span></div>
+              <p>Плов указан в меню 2ГИС; в отзывах гости также упоминают плов и шах-плов.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="banquets" class="banquets reveal">
+      <div class="container banquet-grid">
+        <div class="banquet-visual">
+          <div class="photo-label"><strong>Банкеты до 300 мест</strong><span>заменить на фото банкетного зала из 2ГИС</span></div>
+        </div>
+        <div>
+          <div class="eyebrow">Праздники</div>
+          <h2>Банкеты, юбилеи, свадьбы и большие встречи</h2>
+          <p style="margin-top: 22px;">В «Огни Баку» можно провести банкет, семейный праздник, день рождения, юбилей, корпоратив или встречу большой компанией. В 2ГИС подтверждены проведение банкетов, поминальные обеды, VIP-зал и вместимость до 300 мест.</p>
+          <div class="event-grid">
+            <article class="event-card"><span>01</span><h3>День рождения</h3></article>
+            <article class="event-card"><span>02</span><h3>Юбилей</h3></article>
+            <article class="event-card"><span>03</span><h3>Свадьба</h3></article>
+            <article class="event-card"><span>04</span><h3>Корпоратив</h3></article>
+            <article class="event-card"><span>05</span><h3>Поминальный обед</h3></article>
+            <article class="event-card"><span>06</span><h3>Семейный вечер</h3></article>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contacts">Обсудить банкет</a>
+            <a class="btn" href="#contacts">Позвонить</a>
+            <a class="btn" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Построить маршрут</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atmosphere" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Атмосфера</div>
+            <h2>Тёплый вечер, живая музыка и большой стол</h2>
+          </div>
+          <p>«Огни Баку» — ресторан для тёплых вечеров, живой музыки, восточной кухни, банкетов и встреч за большим столом.</p>
+        </div>
+        <div class="atmosphere-grid">
+          <article class="atmo-card"><div><div class="eyebrow">зал</div><h3>Ресторанный зал и банкетная посадка</h3></div></article>
+          <article class="atmo-card"><div><div class="eyebrow">музыка</div><h3>Живая музыка и вечерний ритм</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container vip">
+        <div>
+          <div class="eyebrow">VIP-зал</div>
+          <h2>VIP-зал для закрытых встреч</h2>
+          <p style="margin-top: 20px;">Отдельное пространство для небольших компаний, семейных праздников и спокойных встреч. Наличие VIP-зала подтверждено в 2ГИС; фото этого пространства нужно заменить реальным кадром из фото-раздела карточки.</p>
+        </div>
+        <div class="vip-slot">
+          <div>
+            <h3>Слот под фото VIP-зала</h3>
+            <p>Только реальное фото из 2ГИС или ручная загрузка владельца ресторана.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Что можно попробовать</div>
+            <h2>Подтверждённые направления кухни</h2>
+          </div>
+          <p>Без формулировки «самое популярное»: только направления, которые есть в 2ГИС или прямо встречаются в реальных отзывах гостей.</p>
+        </div>
+        <div class="badges">
+          <span class="badge">Шашлык</span>
+          <span class="badge">Плов</span>
+          <span class="badge">Стейки</span>
+          <span class="badge">Блюда на гриле</span>
+          <span class="badge">Напитки</span>
+          <span class="badge">Кофе с собой</span>
+          <span class="badge">Чай с собой</span>
+          <span class="badge">Мясные и рыбные блюда из отзывов</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Галерея</div>
+            <h2>Фото из 2ГИС после выгрузки</h2>
+          </div>
+          <p>Сетка уже настроена под реальные кадры: блюда, зал, банкеты, интерьер, сервировка и детали. Сейчас это честные визуальные слоты вместо неподтверждённых фотографий.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item tall"><span>блюда</span></div>
+          <div class="gallery-item warm"><span>зал</span></div>
+          <div class="gallery-item"><span>банкеты</span></div>
+          <div class="gallery-item tall warm"><span>интерьер</span></div>
+          <div class="gallery-item"><span>сервировка</span></div>
+          <div class="gallery-item warm"><span>детали</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Отзывы 2ГИС</div>
+            <h2>Гости о кухне, праздниках и атмосфере</h2>
+          </div>
+          <p>Рейтинг в 2ГИС: 3.5, 88 оценок, 54 отзыва. Ниже — реальные короткие фрагменты отзывов из 2ГИС без выдуманных авторов и оценок.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Отмечали юбилей, занимали отдельную комнату, очень душевно всё было!!! ... чафан, плов, шашлык, люля-кебаб.»</blockquote>
+            <cite>Елена Бабина</cite>
+          </article>
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Праздновали вечер свадебный, все очень понравилось, стол был накрыт шикарный, еда просто шик!»</blockquote>
+            <cite>Лилия Ильина</cite>
+          </article>
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Проводили корпоратив. Всё понравилось. Еда, напитки, музыка и ведение вечера.»</blockquote>
+            <cite>Роман Симутис</cite>
+          </article>
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Приятная атмосфера, вкусная кухня.»</blockquote>
+            <cite>Ксения Моисеева</cite>
+          </article>
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Праздновали день рождения... очень вкусная еда, отличная подача... Живая музыка, диджей класс!»</blockquote>
+            <cite>Виктор Романов / Ирина Роговицкая</cite>
+          </article>
+          <article class="review-card">
+            <div class="stars">Источник: 2ГИС</div>
+            <blockquote>«Очень понравилось место. Были на юбилее, очень вкусная кухня, мясо и рыба тают во рту.»</blockquote>
+            <cite>Мария Семенова</cite>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="reveal">
+      <div class="container contact-grid">
+        <div class="contact-panel">
+          <div class="eyebrow">Контакты</div>
+          <h2>Огни Баку</h2>
+          <div class="contact-list">
+            <div><span>Город</span><p>Абакан</p></div>
+            <div><span>Адрес</span><p>Торговая улица, 1а, 2-й м-н, 655010</p></div>
+            <div><span>Время</span><p>Ежедневно с 12:00 до 24:00</p></div>
+            <div><span>Телефон</span><p>+7-963-954... полный номер доступен в карточке 2ГИС</p></div>
+            <div><span>Чек</span><p>800 ₽</p></div>
+            <div><span>Оплата</span><p>Карта, наличный расчёт, QR-код</p></div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn primary" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Открыть 2ГИС</a>
+            <a class="btn" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Построить маршрут</a>
+            <a class="btn" href="#banquets">Обсудить банкет</a>
+          </div>
+        </div>
+        <div class="map-panel">
+          <div>
+            <div class="eyebrow">Карта</div>
+            <h3>Торговая улица, 1а</h3>
+            <p>Для маршрута используется официальная карточка 2ГИС. Интерактивную карту можно заменить на embed после получения кода виджета.</p>
+            <div class="hero-actions" style="justify-content:center;">
+              <a class="btn primary" href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">Маршрут в 2ГИС</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Огни Баку</strong>
+        <div>Ресторан русской и азербайджанской кухни в Абакане · Торговая улица, 1а · 12:00-24:00</div>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Меню</a>
+        <a href="#banquets">Банкеты</a>
+        <a href="https://2gis.ru/abakan/firm/70000001029769037" target="_blank" rel="noreferrer">2ГИС</a>
+        <a href="#">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-card">
+      <div>
+        <div class="eyebrow">Фото 2ГИС</div>
+        <h3>Здесь откроется реальная фотография</h3>
+        <p>Прямые URL фото не подставлены, чтобы не использовать неподтверждённые изображения.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const lightbox = document.getElementById('lightbox');
+
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 16);
+      document.querySelectorAll('[data-parallax]').forEach((item) => {
+        const speed = Number(item.dataset.parallax || 0);
+        item.style.transform = `translateY(${window.scrollY * speed}px)`;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+  </script>
+</body>
+</html>
